@@ -1,229 +1,256 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>HUNANIMA — Machines Agricoles Simples</title>
-  <meta name="description" content="HUNANIMA — machines agricoles simples et fiables. Récolte, fourrage et outils pour petites parcelles avec support clair et prix équitable."/>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ViverBem Counseling LLC</title>
+  <meta name="description" content="ViverBem Counseling LLC — compassionate counseling services in Pleasanton, CA. Individual, couples, teens, and telehealth." />
+  <meta name="keywords" content="counseling, therapy, Pleasanton counselor, couples therapy, teen counseling, telehealth" />
+  <meta property="og:title" content="ViverBem Counseling LLC" />
+  <meta property="og:description" content="Compassionate counseling in Pleasanton, CA — in‑person & telehealth." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://i0.wp.com/afiyamagazine.com/wp-content/uploads/2023/05/shutterstock_1996252205-scaled.jpg?fit=2560%2C1440&ssl=1" />
+  <link rel="icon" href="https://avatars.mds.yandex.net/i?id=add4c654de9995a618b92e60fd273c48a20170ba-4578672-images-thumbs&n=13" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
   <style>
-    :root{
-      --primary:#1B7F3A;   /* Vert */
-      --accent:#FFD300;    /* Jaune */
-      --nav:#0E4D25;       /* Vert foncé */
-      --ink:#0b0b0b;
-      --muted:#58636f;
-      --card:#ffffff;
-      --bg:#ffffff;
-    }
+    :root{--bg:#0b1114;--card:#0f171b;--text:#e9f1f5;--muted:#a7bac5;--brand:#59d2c7;--brand-2:#6aa8ff;--accent:#ffe56a;--shadow:0 20px 42px rgba(0,0,0,.42);--radius:20px}
+    [data-theme="light"]{--bg:#f5fbff;--card:#ffffff;--text:#0f1720;--muted:#5c6f7b;--shadow:0 18px 34px rgba(8,40,60,.12)}
     *{box-sizing:border-box}
-    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
+    html,body{margin:0;height:100%;scroll-behavior:smooth}
+    body{font-family:Inter,system-ui; background:radial-gradient(1200px 700px at 20% 10%,rgba(89,210,199,.12),transparent 60%),radial-gradient(1000px 700px at 80% 30%,rgba(106,168,255,.12),transparent 60%),var(--bg); color:var(--text)}
     a{color:inherit;text-decoration:none}
-    img{max-width:100%;display:block}
-    .container{max-width:1100px;margin:0 auto;padding:24px}
+    .container{max-width:1200px;margin:0 auto;padding:0 24px}
+    header{position:sticky;top:0;z-index:60;background:linear-gradient(180deg,rgba(11,17,20,.75),transparent);backdrop-filter:blur(6px)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+    .brand{display:flex;gap:12px;align-items:center;font-weight:900;letter-spacing:.35px}
+    .logo{width:46px;height:46px;border-radius:12px;overflow:hidden;box-shadow:0 0 24px rgba(89,210,199,.45),0 0 24px rgba(106,168,255,.35)}
+    .logo img{width:100%;height:100%;object-fit:cover}
+    nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+    nav a{opacity:.92;font-weight:700}
+    nav a:hover{opacity:1}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;border:0;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#07161a;font-weight:900;box-shadow:0 0 18px rgba(89,210,199,.4),0 0 24px rgba(106,168,255,.3),var(--shadow);cursor:pointer}
+    .btn.ghost{background:transparent;color:var(--text);border:1.5px solid rgba(255,255,255,.18)}
+    .menu-toggle{display:none}
 
-    /* Header */
-    header{background:var(--nav); color:#fff; position:sticky; top:0; z-index:10; box-shadow:0 6px 18px rgba(0,0,0,.08)}
-    .topbar{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 24px}
-    .brand{font-weight:900; letter-spacing:.35px}
-    nav a{display:inline-block; padding:10px 14px; border-radius:12px; color:#eaffea; font-weight:700}
-    nav a:hover{background:rgba(255,255,255,.12)}
-    .cta-btn{background:var(--accent); color:#1a1500; padding:10px 14px; border-radius:12px; font-weight:800}
+    /* Hero */
+    .hero{position:relative;min-height:92vh;display:grid;place-items:center;overflow:hidden}
+    .hero-bg{position:absolute;inset:0;background:url('https://i0.wp.com/afiyamagazine.com/wp-content/uploads/2023/05/shutterstock_1996252205-scaled.jpg?fit=2560%2C1440&ssl=1') center/cover no-repeat;filter:saturate(1.06) contrast(1.04);transform:scale(1.06);animation:zoom 22s ease-in-out infinite alternate;opacity:.38}
+    .overlay{position:absolute;inset:0;background:radial-gradient(900px 500px at 18% 20%,rgba(89,210,199,.35),transparent 60%),radial-gradient(900px 500px at 82% 60%,rgba(106,168,255,.32),transparent 60%)}
+    @keyframes zoom{to{transform:scale(1.12)}}
+    .hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+    .card{background:linear-gradient(180deg,rgba(15,23,27,.85),rgba(15,23,27,.62));border:1px solid rgba(89,210,199,.28);padding:28px;border-radius:var(--radius);box-shadow:inset 0 0 40px rgba(106,168,255,.15),var(--shadow)}
+    [data-theme="light"] .card{background:#fff;border-color:rgba(0,0,0,.08)}
+    .eyebrow{display:inline-flex;gap:8px;align-items:center;color:var(--accent);font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    .title{font-family:"Playfair Display",serif;font-weight:800;font-size:clamp(34px,6.2vw,68px);line-height:1.04;margin:.35em 0}
+    .subtitle{color:var(--muted);max-width:62ch}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+    .stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:14px 16px;text-align:center}
+    .stat h3{margin:0;font-size:26px}
+    .stat p{margin:6px 0 0;color:var(--muted);font-size:13px}
+    .media{position:relative;border-radius:var(--radius);overflow:hidden;min-height:460px;box-shadow:0 0 50px rgba(89,210,199,.28),0 0 40px rgba(106,168,255,.25),var(--shadow)}
+    .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.2s ease}
+    .media:hover img{transform:scale(1.1)}
 
-    /* Hero (animated card) */
-    .hero-wrap{background:linear-gradient(180deg,#ffffff,#f2fff6); padding:42px 24px}
-    .hero-card{
-      background:var(--card); border:1px solid rgba(0,0,0,.06); border-radius:22px;
-      box-shadow:0 30px 60px rgba(0,0,0,.12); padding:28px;
-      display:grid; grid-template-columns:1.15fr .85fr; gap:22px; overflow:hidden;
-      transform:translateY(24px); opacity:0; animation:cardIn .9s ease-out .15s forwards;
-    }
-    @keyframes cardIn{to{transform:translateY(0);opacity:1}}
-    .hero-badge{display:inline-flex; align-items:center; gap:10px; background:#0e3a1d; color:var(--accent); padding:6px 12px; border-radius:999px; font-size:.9rem; font-weight:800}
-    .hero-title{font-size:clamp(26px,4vw,42px); line-height:1.15; margin:14px 0 10px; font-weight:900}
-    .hero-title .grad{background:linear-gradient(90deg,var(--primary),#2fc368); -webkit-background-clip:text; color:transparent}
-    .hero-sub{font-size:1.02rem; color:#2f3540}
-    .hero-actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:14px}
-    .btn{border:2px solid #0e3a1d; color:#fff; background:#0e3a1d; padding:12px 18px; border-radius:14px; font-weight:800}
-    .btn:hover{transform:translateY(-1px); box-shadow:0 8px 16px rgba(0,0,0,.15)}
-    .btn.secondary{background:var(--accent); color:#1a1500; border-color:var(--accent)}
-    .hero-media{border-radius:18px; overflow:hidden; aspect-ratio:4/3; background:#f6fff8;
-      display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:8px}
-    .hero-media img{object-fit:cover; width:100%; height:100%}
+    section{padding:90px 0}
+    h2.section-title{font-family:"Playfair Display",serif;font-size:clamp(28px,4.5vw,42px);margin:0 0 12px;text-shadow:0 0 10px rgba(89,210,199,.18)}
+    p.lead{color:var(--muted);max-width:70ch}
+    .reveal{opacity:0;transform:translateY(20px);transition:.8s ease}
+    .reveal.visible{opacity:1;transform:none}
 
-    /* Sections */
-    section{padding:56px 24px}
-    section h2{font-size:clamp(22px,3vw,32px); margin:0 0 14px; font-weight:900}
-    .muted{color:var(--muted)}
+    /* Services cards */
+    .grid{display:grid;gap:20px}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .service{background:var(--card);border:1px solid rgba(255,255,255,.08);padding:22px;border-radius:18px;box-shadow:var(--shadow)}
+    .service h3{margin:6px 0 8px}
+    .service p{margin:0;color:var(--muted)}
 
-    /* Cards */
-    .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px}
-    .card{border:1px solid rgba(0,0,0,.06); border-radius:16px; padding:16px; background:#fff; box-shadow:0 8px 24px rgba(0,0,0,.06);
-      transform:translateY(14px); opacity:0}
-    .card.reveal{animation:reveal .7s ease-out forwards}
-    @keyframes reveal{to{transform:translateY(0); opacity:1}}
+    /* Split */
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+    .split .media{border-radius:18px;overflow:hidden;min-height:320px;box-shadow:0 0 40px rgba(106,168,255,.25),var(--shadow)}
+    .split .media img{width:100%;height:100%;object-fit:cover}
+    .pill{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.08)}
 
-    /* Gallery */
-    .gallery{display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
-    .gallery img{border-radius:14px; aspect-ratio:4/3; object-fit:cover}
-
-    /* Formula */
-    .formula{border-left:6px solid var(--accent); background:#fff9ce; padding:16px 18px; border-radius:12px}
-    .formula ol{margin:0; padding-left:18px}
-    .formula li{margin:8px 0}
+    /* FAQ */
+    details{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:14px;margin:10px 0;padding:16px}
+    summary{cursor:pointer;font-weight:800}
 
     /* Contact */
-    .contact-box{background:var(--primary); color:#fff; border-radius:18px; padding:20px; display:grid; gap:8px; border:1px solid rgba(0,0,0,.12)}
-    .contact-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:6px}
-    .contact-actions a{display:inline-block; background:var(--accent); color:#1a1500; padding:10px 14px; border-radius:12px; font-weight:800}
+    .contact{display:grid;grid-template-columns:1.2fr .8fr;gap:24px}
+    input,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(89,210,199,.35);background:rgba(255,255,255,.04);color:var(--text);box-shadow:inset 0 0 12px rgba(106,168,255,.12)}
+    [data-theme="light"] input,[data-theme="light"] textarea{background:#fff;border-color:rgba(0,0,0,.12);box-shadow:none}
+    textarea{min-height:120px}
+    iframe{width:100%;min-height:320px;border:0;border-radius:14px;box-shadow:var(--shadow)}
 
-    footer{background:#0e3a1d; color:var(--accent); padding:18px; text-align:center; font-weight:700}
+    footer{padding:36px 0;border-top:1px solid rgba(255,255,255,.1);color:var(--muted)}
+    .social{display:flex;gap:10px}
+    .social a{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08)}
 
-    @media (max-width:820px){
-      .hero-card{grid-template-columns:1fr; padding:20px}
-      .gallery{grid-template-columns:1fr}
-    }
+    @media (max-width:1000px){.hero-inner{grid-template-columns:1fr}.split,.contact{grid-template-columns:1fr}.grid.cols-3{grid-template-columns:1fr 1fr}}
+    @media (max-width:700px){nav ul{display:none}.menu-toggle{display:inline-flex}.grid.cols-3{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
-
-  <!-- Header -->
   <header>
-    <div class="topbar container">
-      <div class="brand">HUNANIMA</div>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <span class="logo"><img alt="ViverBem logo" src="https://avatars.mds.yandex.net/i?id=add4c654de9995a618b92e60fd273c48a20170ba-4578672-images-thumbs&n=13"></span>
+        <span>ViverBem Counseling LLC</span>
+      </a>
       <nav>
-        <a href="#about">À propos</a>
-        <a href="#products">Produits</a>
-        <a href="#gallery">Galerie</a>
-        <a href="#formula">Notre Formule</a>
-        <a href="#contact" class="cta-btn">Contact</a>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#approach">Approach</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
       </nav>
+      <div style="display:flex;gap:10px;align-items:center">
+        <button class="btn ghost" id="themeToggle">🌓</button>
+        <a class="btn" href="#contact">Book a consult</a>
+        <button class="menu-toggle btn ghost" id="menuBtn">☰</button>
+      </div>
     </div>
   </header>
 
-  <!-- HERO -->
-  <div class="hero-wrap">
-    <div class="container">
-      <div class="hero-card">
-        <div>
-          <span class="hero-badge">Machines Agricoles Simples</span>
-          <h1 class="hero-title">Travaillez malin. <span class="grad">Faites croître sûrement.</span></h1>
-          <p class="hero-sub">Équipements compacts, fiables et faciles à entretenir pour petites et moyennes exploitations — récolte, fourrage et manutention simplifiés.</p>
-          <div class="hero-actions">
-            <a class="btn" href="#products">Découvrir nos Produits</a>
-            <a class="btn secondary" href="#contact">Demander un Devis</a>
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="overlay" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="card reveal">
+          <div class="eyebrow">Domain: Counseling</div>
+          <h1 class="title">Care that meets you where you are.</h1>
+          <p class="subtitle">Evidence‑based therapy with warmth and clarity. Sessions available in person on Castlewood Dr, Pleasanton — or via secure telehealth.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px">
+            <a class="btn" href="#services">Explore services →</a>
+            <a class="btn ghost" href="#approach">Our approach</a>
           </div>
-          <p class="muted" style="margin-top:10px;">
-            Avenue Baratier, 95160 Montmorency • +33 7 38 50 26 36 • admin@tyusex.shop
-          </p>
+          <div class="stats">
+            <div class="stat"><h3><span class="counter" data-to="15">0</span>+</h3><p>Years combined experience</p></div>
+            <div class="stat"><h3><span class="counter" data-to="98">0</span>%</h3><p>Clients who report progress</p></div>
+            <div class="stat"><h3><span class="counter" data-to="24">0</span>h</h3><p>Response time</p></div>
+          </div>
         </div>
-        <div class="hero-media">
-          <img src="https://i.pinimg.com/550x/a9/df/51/a9df5172829f8c05f5b92f97553d41ae.jpg" alt="Champ & tracteur">
-          <img src="http://ogden_images.s3.amazonaws.com/www.motherearthnews.com/images/2014/11/22234423/Boaz-Mini-Combine-jpg.jpg" alt="Mini moissonneuse">
-          <img src="https://krs-agro.ru/products/zagotovka_kormov/elho/19/7.jpg" alt="Outil de fourrage">
-          <img src="https://img.mod-network.net/files/images/6218ac69d37fb/SimpleFarmSilov1000_6222.jpg" alt="Équipement de silo">
+        <div class="media reveal">
+          <img alt="Counseling session" src="https://cdn.cpdonline.co.uk/wp-content/uploads/2023/05/11113459/Safeguarding-for-counsellors.jpg"/>
         </div>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- About -->
-  <section id="about" class="container">
-    <h2>À propos de nous</h2>
-    <p class="muted">
-      HUNANIMA conçoit des machines agricoles pratiques, avec des commandes simples et une maintenance facile.  
-      Notre objectif : des outils qui démarrent chaque matin et font gagner des heures aux champs.
-    </p>
-    <div class="cards" style="margin-top:12px">
-      <article class="card reveal" style="animation-delay:.00s"><strong>Fiabilité :</strong> Moins de capteurs, mécanique éprouvée, entretien simple.</article>
-      <article class="card reveal" style="animation-delay:.08s"><strong>Adaptabilité :</strong> Accessoires pour récolte, fourrage et manutention.</article>
-      <article class="card reveal" style="animation-delay:.16s"><strong>Support :</strong> Conseils pièces et entretien.</article>
-      <article class="card reveal" style="animation-delay:.24s"><strong>Valeur :</strong> Spécifications solides sans extras inutiles.</article>
-    </div>
-  </section>
-
-  <!-- Products -->
-  <section id="products" class="container">
-    <h2>Produits</h2>
-    <div class="cards">
-      <article class="card reveal" style="animation-delay:.00s">
-        <h3>Mini Moissonneuse</h3>
-        <p>Récolte compacte pour petites parcelles ; transmission simple et faible consommation.</p>
-      </article>
-      <article class="card reveal" style="animation-delay:.08s">
-        <h3>Outils de Fourrage</h3>
-        <p>Accessoires de coupe et ramassage adaptés aux tracteurs de puissance moyenne.</p>
-      </article>
-      <article class="card reveal" style="animation-delay:.16s">
-        <h3>Silos & Manutention</h3>
-        <p>Chargeurs et vis de silo avec commandes simples.</p>
-      </article>
-      <article class="card reveal" style="animation-delay:.24s">
-        <h3>Kits de Service</h3>
-        <p>Filtres, courroies et fluides regroupés pour maximiser le temps de fonctionnement.</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- Gallery -->
-  <section id="gallery" class="container">
-    <h2>Galerie</h2>
-    <div class="gallery">
-      <img src="https://i.pinimg.com/550x/a9/df/51/a9df5172829f8c05f5b92f97553d41ae.jpg" alt="Tracteur au champ">
-      <img src="http://ogden_images.s3.amazonaws.com/www.motherearthnews.com/images/2014/11/22234423/Boaz-Mini-Combine-jpg.jpg" alt="Mini moissonneuse gros plan">
-      <img src="https://krs-agro.ru/products/zagotovka_kormov/elho/19/7.jpg" alt="Équipement de fourrage">
-      <img src="https://img.mod-network.net/files/images/6218ac69d37fb/SimpleFarmSilov1000_6222.jpg" alt="Chargeur de silo">
-    </div>
-  </section>
-
-  <!-- Notre Formule -->
-  <section id="formula" class="container">
-    <h2>Notre Formule (10 Points Clés)</h2>
-    <div class="formula">
-      <ol>
-        <li><strong>Design Simple :</strong> Commandes intuitives, pièces accessibles.</li>
-        <li><strong>Taille Adaptée :</strong> Puissance calibrée aux parcelles et tâches.</li>
-        <li><strong>Économie de Carburant :</strong> Moteurs et transmissions efficaces.</li>
-        <li><strong>Durabilité :</strong> Pièces d’usure renforcées ; pièces de rechange faciles.</li>
-        <li><strong>Sécurité :</strong> Protections, prise de force sécurisée, étiquettes claires.</li>
-        <li><strong>Maintenance :</strong> Kits de service et plannings inclus.</li>
-        <li><strong>Polyvalence :</strong> Un tracteur, plusieurs accessoires.</li>
-        <li><strong>Disponibilité :</strong> Devis rapides et délais réalistes.</li>
-        <li><strong>Formation :</strong> Initiation simple à la livraison.</li>
-        <li><strong>Suivi :</strong> Assistance téléphonique/email et conseils pièces.</li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- Contact -->
-  <section id="contact" class="container">
-    <h2>Contact</h2>
-    <div class="contact-box">
-      <div><strong>Entreprise :</strong> HUNANIMA</div>
-      <div><strong>Domaine :</strong> Machines Agricoles Simples</div>
-      <div><strong>Adresse :</strong> Avenue Baratier, 95160 Montmorency, France</div>
-      <div><strong>Téléphone :</strong> +33 7 38 50 26 36</div>
-      <div><strong>Email :</strong> admin@tyusex.shop</div>
-      <div class="contact-actions">
-        <a href="mailto:admin@tyusex.shop?subject=Demande%20-%20HUNANIMA%20Machines%20Agricoles" target="_blank" rel="noopener">Envoyer un Email</a>
-        <a href="tel:+33738502636">Appeler</a>
-        <a href="https://wa.me/33738502636" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="https://www.google.com/maps/search/?api=1&query=Avenue+Baratier+95160+Montmorency" target="_blank" rel="noopener">Ouvrir la Carte</a>
+    <!-- SERVICES -->
+    <section id="services" class="container">
+      <h2 class="section-title">Counseling Services</h2>
+      <p class="lead">Practical tools, genuine care, and a plan tailored to your goals.</p>
+      <div class="grid cols-3 reveal">
+        <div class="service"><h3>Individual Therapy</h3><p>Anxiety, depression, stress, life transitions.</p></div>
+        <div class="service"><h3>Couples Counseling</h3><p>Communication, conflict repair, reconnection.</p></div>
+        <div class="service"><h3>Teens & Young Adults</h3><p>School stress, identity, social skills, resilience.</p></div>
+        <div class="service"><h3>Telehealth</h3><p>Secure video sessions—HIPAA‑conscious and flexible.</p></div>
+        <div class="service"><h3>Assessments</h3><p>Intake, goal setting, and periodic progress reviews.</p></div>
+        <div class="service"><h3>Workshops</h3><p>Mindfulness, burnout, and parenting skills.</p></div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- APPROACH SPLIT -->
+    <section id="approach" class="container split">
+      <div class="media reveal"><img alt="Therapy calm scene" src="https://i0.wp.com/afiyamagazine.com/wp-content/uploads/2023/05/shutterstock_1996252205-scaled.jpg?fit=2560%2C1440&ssl=1"></div>
+      <div class="reveal">
+        <span class="pill">Pleasanton • California</span>
+        <h2 class="section-title">Our approach is collaborative and clear.</h2>
+        <p class="lead">We combine CBT, ACT, and trauma‑informed care with a human, culturally sensitive lens. You set the pace—we provide structure and support.</p>
+        <ul>
+          <li>Goal‑oriented treatment plans</li>
+          <li>Evidence‑based strategies & between‑session tools</li>
+          <li>Respectful, inclusive, identity‑affirming care</li>
+        </ul>
+        <a class="btn" href="#contact">Start with a free consult →</a>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="container">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <details class="reveal"><summary>Do you take insurance?</summary><p>We’re an out‑of‑network provider and can provide superbills for reimbursement. Ask us to check your benefits.</p></details>
+      <details class="reveal"><summary>How long are sessions?</summary><p>Most sessions are 50 minutes. We also offer extended 80‑minute appointments when clinically appropriate.</p></details>
+      <details class="reveal"><summary>Is telehealth right for me?</summary><p>Telehealth is effective for many concerns and adds flexibility. We’ll help decide the best fit during your consult.</p></details>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="container">
+      <h2 class="section-title">Get in touch</h2>
+      <p class="lead">Tell us what you’d like support with. We’ll respond within one business day.</p>
+      <div class="contact">
+        <form id="contactForm" class="reveal">
+          <input type="text" name="name" placeholder="Your name" required />
+          <input type="email" name="email" placeholder="Email" required />
+          <input type="tel" name="phone" placeholder="Phone" />
+          <textarea name="message" placeholder="What brings you to therapy?" required></textarea>
+          <button class="btn" type="submit">Send message</button>
+          <div class="small" style="color:var(--muted)">Prefer email? <a href="mailto:service@zelvarin.shop">service@zelvarin.shop</a></div>
+        </form>
+        <div class="reveal">
+          <div class="service" style="height:100%">
+            <h3>Contact</h3>
+            <p><strong>ViverBem Counseling LLC</strong></p>
+            <p>CASTLEWOOD DR<br/>Pleasanton, CA 94566<br/>United States</p>
+            <p><a href="tel:+17758906950">+1 (775) 890‑6950</a><br/>
+               <a href="mailto:service@zelvarin.shop">service@zelvarin.shop</a></p>
+            <div style="height:14px"></div>
+            <iframe title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=CASTLEWOOD%20DR%20PLEASANTON%2094566%20CA%20United%20States&output=embed"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    © 2025 HUNANIMA — Tous droits réservés
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+      <div>© <span id="year"></span> ViverBem Counseling LLC • Domain: Counseling</div>
+      <div class="social">
+        <a aria-label="Call" href="tel:+17758906950">📞</a>
+        <a aria-label="Email" href="mailto:service@zelvarin.shop">✉️</a>
+        <a aria-label="WhatsApp" href="https://wa.me/17758906950">🟢</a>
+      </div>
+    </div>
   </footer>
 
   <script>
-    // Apparition progressive des cartes
-    const observer = new IntersectionObserver(entries=>{
-      entries.forEach(e=>{
-        if(e.isIntersecting){ e.target.classList.add('reveal'); observer.unobserve(e.target); }
-      })
-    }, {threshold:.15});
-    document.querySelectorAll('.card').forEach(el=>observer.observe(el));
+    // Mobile menu
+    document.getElementById('menuBtn')?.addEventListener('click',()=>{
+      const ul=document.querySelector('nav ul');
+      ul.style.display=ul.style.display==='flex'?'none':'flex';
+      ul.style.flexDirection='column'; ul.style.gap='12px';
+      ul.style.position='absolute'; ul.style.right='24px'; ul.style.top='70px';
+      ul.style.background='var(--card)'; ul.style.padding='14px 18px';
+      ul.style.borderRadius='14px'; ul.style.boxShadow='var(--shadow)';
+    });
+
+    // Theme toggle
+    document.getElementById('themeToggle')?.addEventListener('click',()=>{
+      const html=document.documentElement; html.dataset.theme=html.dataset.theme==='light'?'dark':'light';
+    });
+
+    // Reveal-on-scroll
+    const revIO=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible'); revIO.unobserve(e.target)}})},{threshold:.25});
+    document.querySelectorAll('.reveal').forEach(el=>revIO.observe(el));
+
+    // Counters
+    const counters=document.querySelectorAll('.counter');
+    const io=new IntersectionObserver((es)=>{ es.forEach(e=>{ if(e.isIntersecting){ const el=e.target; const to=parseFloat(el.dataset.to); let cur=0; const step=()=>{cur+=(to-cur)*0.15; if(Math.abs(to-cur)<0.01){cur=to} el.textContent=to%1?cur.toFixed(1):Math.round(cur); if(cur!==to) requestAnimationFrame(step)}; step(); io.unobserve(el);} }) },{threshold:.6});
+    counters.forEach(c=>io.observe(c));
+
+    // Mailto form
+    document.getElementById('contactForm').addEventListener('submit', (ev)=>{
+      ev.preventDefault(); const fd=new FormData(ev.target);
+      const body=encodeURIComponent(`Name: ${fd.get('name')}\nEmail: ${fd.get('email')}\nPhone: ${fd.get('phone')}\n\nMessage:\n${fd.get('message')}`);
+      window.location.href=`mailto:service@zelvarin.shop?subject=New%20Counseling%20Inquiry&body=${body}`;
+    });
+
+    // Year
+    document.getElementById('year').textContent=new Date().getFullYear();
   </script>
 </body>
 </html>
